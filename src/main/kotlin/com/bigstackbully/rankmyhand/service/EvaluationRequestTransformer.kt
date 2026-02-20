@@ -76,6 +76,8 @@ class EvaluationRequestTransformer {
             "At least one card must be provided."
         }
 
+        val positionLiteral = evaluationReq.position
+
         val evaluationContext = EvaluationContext(
             holeCards = validCards.take(2),
             boardCards = validCards.drop(2)
