@@ -19,7 +19,10 @@ class EvaluationRequestTransformerTest {
         @Test
         fun `should transform request with space-separated cards`() {
             // arrange
-            val request = EvaluationRequest(cards = "As Kh Qd Jc Ts")
+            val request = EvaluationRequest(
+                cards = "As Kh Qd Jc Ts",
+                position = null
+            )
 
             // act
             val command = transformer.toCommand(request)
@@ -34,7 +37,10 @@ class EvaluationRequestTransformerTest {
         @Test
         fun `should transform request without separators`() {
             // arrange
-            val request = EvaluationRequest(cards = "AsKhQdJcTs")
+            val request = EvaluationRequest(
+                cards = "AsKhQdJcTs",
+                position = null
+            )
 
             // act
             val command = transformer.toCommand(request)
@@ -47,16 +53,21 @@ class EvaluationRequestTransformerTest {
         }
 
         @ParameterizedTest
-        @ValueSource(strings = [
-            "As-Kh-Qd-Jc-Ts",
-            "As,Kh,Qd,Jc,Ts",
-            "As;Kh;Qd;Jc;Ts",
-            "As.Kh.Qd.Jc.Ts",
-            "As|Kh|Qd|Jc|Ts"
-        ])
+        @ValueSource(
+            strings = [
+                "As-Kh-Qd-Jc-Ts",
+                "As,Kh,Qd,Jc,Ts",
+                "As;Kh;Qd;Jc;Ts",
+                "As.Kh.Qd.Jc.Ts",
+                "As|Kh|Qd|Jc|Ts"
+            ]
+        )
         fun `should transform request with various allowed separators`(cards: String) {
             // arrange
-            val request = EvaluationRequest(cards = cards)
+            val request = EvaluationRequest(
+                cards = cards,
+                position = null
+            )
 
             // act
             val command = transformer.toCommand(request)
@@ -72,7 +83,10 @@ class EvaluationRequestTransformerTest {
         @Test
         fun `should correctly split hole cards and board cards`() {
             // arrange - 7 cards (2 hole + 5 board)
-            val request = EvaluationRequest(cards = "As Kh Qd Jc Ts 9h 8d")
+            val request = EvaluationRequest(
+                cards = "As Kh Qd Jc Ts 9h 8d",
+                position = null
+            )
 
             // act
             val command = transformer.toCommand(request)
@@ -89,7 +103,10 @@ class EvaluationRequestTransformerTest {
         @Test
         fun `should handle single card input`() {
             // arrange
-            val request = EvaluationRequest(cards = "As")
+            val request = EvaluationRequest(
+                cards = "As",
+                position = null
+            )
 
             // act
             val command = transformer.toCommand(request)
@@ -104,7 +121,10 @@ class EvaluationRequestTransformerTest {
         @Test
         fun `should handle two cards as hole cards only`() {
             // arrange
-            val request = EvaluationRequest(cards = "As Kh")
+            val request = EvaluationRequest(
+                cards = "As Kh",
+                position = null
+            )
 
             // act
             val command = transformer.toCommand(request)
@@ -119,7 +139,10 @@ class EvaluationRequestTransformerTest {
         @Test
         fun `should parse all card ranks correctly`() {
             // arrange - test all ranks: A, K, Q, J, T, 9, 8, 7, 6, 5, 4, 3, 2
-            val request = EvaluationRequest(cards = "As Ks Qs Js Ts 9s 8s 7s 6s 5s 4s 3s 2s")
+            val request = EvaluationRequest(
+                cards = "As Ks Qs Js Ts 9s 8s 7s 6s 5s 4s 3s 2s",
+                position = null
+            )
 
             // act
             val command = transformer.toCommand(request)
@@ -136,7 +159,10 @@ class EvaluationRequestTransformerTest {
         @Test
         fun `should parse all suits correctly`() {
             // arrange
-            val request = EvaluationRequest(cards = "As Ah Ad Ac")
+            val request = EvaluationRequest(
+                cards = "As Ah Ad Ac",
+                position = null
+            )
 
             // act
             val command = transformer.toCommand(request)
@@ -153,7 +179,10 @@ class EvaluationRequestTransformerTest {
         @Test
         fun `should throw exception for invalid characters`() {
             // arrange
-            val request = EvaluationRequest(cards = "As@Kh#Qd")
+            val request = EvaluationRequest(
+                cards = "As@Kh#Qd",
+                position = null
+            )
 
             // act & assert
             val exception = assertThrows<IllegalArgumentException> {
@@ -166,7 +195,10 @@ class EvaluationRequestTransformerTest {
         @Test
         fun `should throw exception for empty input after filtering`() {
             // arrange
-            val request = EvaluationRequest(cards = "   ")
+            val request = EvaluationRequest(
+                cards = "   ",
+                position = null
+            )
 
             // act & assert
             val exception = assertThrows<IllegalArgumentException> {
@@ -179,7 +211,10 @@ class EvaluationRequestTransformerTest {
         @Test
         fun `should throw exception for odd number of characters`() {
             // arrange
-            val request = EvaluationRequest(cards = "AsK")
+            val request = EvaluationRequest(
+                cards = "AsK",
+                position = null
+            )
 
             // act & assert
             val exception = assertThrows<IllegalArgumentException> {
@@ -192,7 +227,10 @@ class EvaluationRequestTransformerTest {
         @Test
         fun `should throw exception for invalid card notation`() {
             // arrange
-            val request = EvaluationRequest(cards = "As Xx Kh")
+            val request = EvaluationRequest(
+                cards = "As Xx Kh",
+                position = null
+            )
 
             // act & assert
             val exception = assertThrows<IllegalArgumentException> {
@@ -205,7 +243,10 @@ class EvaluationRequestTransformerTest {
         @Test
         fun `should throw exception for multiple invalid cards`() {
             // arrange
-            val request = EvaluationRequest(cards = "Xx Yy Zz")
+            val request = EvaluationRequest(
+                cards = "Xx Yy Zz",
+                position = null
+            )
 
             // act & assert
             val exception = assertThrows<IllegalArgumentException> {
@@ -218,7 +259,10 @@ class EvaluationRequestTransformerTest {
         @Test
         fun `should throw exception for duplicate cards`() {
             // arrange
-            val request = EvaluationRequest(cards = "As Kh As")
+            val request = EvaluationRequest(
+                cards = "As Kh As",
+                position = null
+            )
 
             // act & assert
             val exception = assertThrows<IllegalArgumentException> {
@@ -231,7 +275,10 @@ class EvaluationRequestTransformerTest {
         @Test
         fun `should throw exception for invalid suit`() {
             // arrange
-            val request = EvaluationRequest(cards = "Ax")
+            val request = EvaluationRequest(
+                cards = "Ax",
+                position = null
+            )
 
             // act & assert
             val exception = assertThrows<IllegalArgumentException> {
@@ -244,7 +291,10 @@ class EvaluationRequestTransformerTest {
         @Test
         fun `should throw exception for invalid rank`() {
             // arrange
-            val request = EvaluationRequest(cards = "Xs")
+            val request = EvaluationRequest(
+                cards = "Xs",
+                position = null
+            )
 
             // act & assert
             val exception = assertThrows<IllegalArgumentException> {
@@ -258,7 +308,10 @@ class EvaluationRequestTransformerTest {
         @ValueSource(strings = ["1s", "Bs", "Es", "0s"])
         fun `should throw exception for invalid rank values`(cards: String) {
             // arrange
-            val request = EvaluationRequest(cards = cards)
+            val request = EvaluationRequest(
+                cards = cards,
+                position = null
+            )
 
             // act & assert
             assertThrows<IllegalArgumentException> {
@@ -273,7 +326,10 @@ class EvaluationRequestTransformerTest {
         @Test
         fun `should handle extra whitespace between cards`() {
             // arrange
-            val request = EvaluationRequest(cards = "As    Kh     Qd")
+            val request = EvaluationRequest(
+                cards = "As    Kh     Qd",
+                position = null
+            )
 
             // act
             val command = transformer.toCommand(request)
@@ -288,7 +344,10 @@ class EvaluationRequestTransformerTest {
         @Test
         fun `should handle leading and trailing whitespace`() {
             // arrange
-            val request = EvaluationRequest(cards = "   As Kh Qd   ")
+            val request = EvaluationRequest(
+                cards = "   As Kh Qd   ",
+                position = null
+            )
 
             // act
             val command = transformer.toCommand(request)
@@ -303,7 +362,10 @@ class EvaluationRequestTransformerTest {
         @Test
         fun `should handle mixed separators`() {
             // arrange
-            val request = EvaluationRequest(cards = "As-Kh,Qd;Jc.Ts|9h")
+            val request = EvaluationRequest(
+                cards = "As-Kh,Qd;Jc.Ts|9h",
+                position = null
+            )
 
             // act
             val command = transformer.toCommand(request)
@@ -317,14 +379,19 @@ class EvaluationRequestTransformerTest {
         }
 
         @ParameterizedTest
-        @ValueSource(strings = [
-            "as kh qd jc ts",
-            "AS KH QD JC TS",
-            "As Kh Qd Jc Ts"
-        ])
+        @ValueSource(
+            strings = [
+                "as kh qd jc ts",
+                "AS KH QD JC TS",
+                "As Kh Qd Jc Ts"
+            ]
+        )
         fun `should handle case insensitive input`(cards: String) {
             // arrange
-            val request = EvaluationRequest(cards = cards)
+            val request = EvaluationRequest(
+                cards = cards,
+                position = null
+            )
 
             // act
             val command = transformer.toCommand(request)
