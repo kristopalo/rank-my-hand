@@ -13,6 +13,7 @@ class EvaluationResultTransformer {
         shortNotation = evaluationResult.shortNotation,
         serializedValue = evaluationResult.serializedValue,
         absoluteStrength = evaluationResult.handStrength.absoluteStrength,
-        relativeStrength = evaluationResult.handStrength.relativeStrength
+        relativeStrength = evaluationResult.handStrength.relativeStrength,
+        preflopStrategy = evaluationResult.preflopStrategy
     )
 }

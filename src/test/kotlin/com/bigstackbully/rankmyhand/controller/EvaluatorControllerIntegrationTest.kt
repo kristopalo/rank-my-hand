@@ -29,7 +29,10 @@ class EvaluatorControllerIntegrationTest {
     @Test
     fun `should evaluate a full house hand correctly`() {
         // arrange
-        val evalReq = EvaluationRequest(cards = "As Ah Ad Ks Kh")
+        val evalReq = EvaluationRequest(
+            cards = "As Ah Ad Ks Kh",
+            position = null
+        )
 
         // act
         val response = mockMvc.post("/api/evaluator/evaluate") {
@@ -61,7 +64,10 @@ class EvaluatorControllerIntegrationTest {
     )
     fun `should evaluate various hand rankings correctly`(cards: String, expectedRanking: String) {
         // arrange
-        val evalReq = EvaluationRequest(cards = cards)
+        val evalReq = EvaluationRequest(
+            cards = cards,
+            position = null
+        )
 
         // act
         val response = mockMvc.post("/api/evaluator/evaluate") {
@@ -79,7 +85,10 @@ class EvaluatorControllerIntegrationTest {
     @Test
     fun `should evaluate hole cards with board cards correctly`() {
         // arrange - simulating Texas Hold'em with hole cards (As Kh) and board (Qd Jc Ts 2h 3c)
-        val evalReq = EvaluationRequest(cards = "As Kh Qd Jc Ts 2h 3c")
+        val evalReq = EvaluationRequest(
+            cards = "As Kh Qd Jc Ts 2h 3c",
+            position = null
+        )
 
         // act
         val response = mockMvc.post("/api/evaluator/evaluate") {
@@ -98,7 +107,10 @@ class EvaluatorControllerIntegrationTest {
     @Test
     fun `should return 400 when cards input is an invalid string`() {
         // arrange
-        val evalReq = EvaluationRequest(cards = "! ? ## $$ % 1b Xy aaa")
+        val evalReq = EvaluationRequest(
+            cards = "! ? ## $$ % 1b Xy aaa",
+            position = null
+        )
 
         // act
         val response = mockMvc.post("/api/evaluator/evaluate") {

@@ -24,13 +24,15 @@ class EvaluatorServiceTest {
 
     private lateinit var rankingService: RankingService
     private lateinit var handStrengthService: HandStrengthService
+    private lateinit var preflopStrategyService: PreflopStrategyService
     private lateinit var evaluatorService: EvaluatorService
 
     @BeforeEach
     fun setUp() {
         rankingService = mockk()
         handStrengthService = mockk()
-        evaluatorService = EvaluatorService(rankingService, handStrengthService)
+        preflopStrategyService = mockk()
+        evaluatorService = EvaluatorService(rankingService, handStrengthService, preflopStrategyService)
     }
 
     @Nested

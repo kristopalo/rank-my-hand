@@ -3,6 +3,8 @@ package com.bigstackbully.rankmyhand.service
 import com.bigstackbully.rankmyhand.model.EvaluationContext
 import com.bigstackbully.rankmyhand.model.command.EvaluationCommand
 import com.bigstackbully.rankmyhand.model.enums.Card
+import com.bigstackbully.rankmyhand.model.enums.Position
+import com.bigstackbully.rankmyhand.model.enums.Situation
 import com.bigstackbully.rankmyhand.model.request.EvaluationRequest
 import com.bigstackbully.rankmyhand.service.utils.areUnique
 import com.bigstackbully.rankmyhand.service.utils.hasEvenNumberOfCharacters
@@ -76,14 +78,36 @@ class EvaluationRequestTransformer {
             "At least one card must be provided."
         }
 
+        val positionLiteral = evaluationReq.position
+        val position = positionLiteral?.let { parsePosition(it) }
+
+        val situationLiteral = evaluationReq.situation
+        val situation = situationLiteral?.let { parseSituation(it) }
+
         val evaluationContext = EvaluationContext(
             holeCards = validCards.take(2),
             boardCards = validCards.drop(2)
         )
 
         return EvaluationCommand(
-            evaluationContext = evaluationContext
+            evaluationContext = evaluationContext,
+            position = position,
+            situation = situation
         )
+    }
+
+    private fun parsePosition(value: String): Position {
+        return Position.entries.find { it.key.equals(value, ignoreCase = true) }
+            ?: throw IllegalArgumentException(
+                "Invalid position '${value}'. Valid positions are: ${Position.entries.joinToString(ITEM_SEPARATOR) { it.key }}."
+            )
+    }
+
+    private fun parseSituation(value: String): Situation {
+        return Situation.entries.find { it.key.equals(value, ignoreCase = true) }
+            ?: throw IllegalArgumentException(
+                "Invalid situation '${value}'. Valid situations are: ${Situation.entries.joinToString(ITEM_SEPARATOR) { it.key }}."
+            )
     }
 
     companion object {
