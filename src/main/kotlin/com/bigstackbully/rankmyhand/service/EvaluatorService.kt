@@ -12,12 +12,15 @@ import org.springframework.stereotype.Service
 @Service
 class EvaluatorService(
     private val rankingService: RankingService,
-    private val handStrengthService: HandStrengthService
+    private val handStrengthService: HandStrengthService,
+    private val preflopStrategyService: PreflopStrategyService
 ) {
 
     fun evaluate(evaluationCmd: EvaluationCommand): EvaluationResult {
         val handContext = evaluationCmd.evaluationContext
         val bestHandEvalResult = findBestHand(handContext)
+
+        val preflopStrategy = resolvePreflopStrategy(evaluationCmd)
 
         with(bestHandEvalResult) {
             val serializedValue = listOf(
@@ -30,9 +33,18 @@ class EvaluatorService(
                 ranking = ranking,
                 serializedValue = serializedValue,
                 shortNotation = hand.rankNotation,
-                handStrength = handStrength
+                handStrength = handStrength,
+                preflopStrategy = preflopStrategy
             )
         }
+    }
+
+    private fun resolvePreflopStrategy(evaluationCmd: EvaluationCommand): com.bigstackbully.rankmyhand.model.strategy.PreflopStrategy? {
+        val position = evaluationCmd.position ?: return null
+        val situation = evaluationCmd.situation ?: return null
+        val holeCards = evaluationCmd.evaluationContext.holeCards
+        if (holeCards.size < 2) return null
+        return preflopStrategyService.getPreflopStrategy(position, situation, holeCards)
     }
 
     private fun findBestHand(evaluationContext: EvaluationContext): HandEvaluationResult {
